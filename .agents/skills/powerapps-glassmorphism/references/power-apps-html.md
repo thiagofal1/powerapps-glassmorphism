@@ -13,11 +13,11 @@
 
 ## HTML Text constraints
 
-Treat HTML Text as a constrained renderer, not a general browser:
+Treat HTML Text as a constrained renderer, not a general browser. Microsoft documents that ARIA mapping for elements inside the control is not automatically defined, the control itself has no TabIndex and cannot act as a keyboard-focusable button, and its OnSelect property is ignored for hyperlinks inside HtmlText:
 - Set markup through the `HtmlText` property.
 - Do not assume JavaScript execution.
 - Do not assume arbitrary CSS, external fonts, remote images, embedded media, pseudo-elements, filters, or advanced selectors work until tested.
-- Do not depend on HTML links/embedded controls for core app interactions.
+- Do not depend on HTML links/embedded controls for core app interactions. Microsoft specifically notes that the control's OnSelect is ignored for hyperlinks in HtmlText; interactive HTML links also require the app's Simplified tab indexes setting to be enabled to avoid incorrect tab order.
 - Keep markup compact; avoid deeply nested layouts.
 - Encode dynamic text before concatenating it into HTML. Never inject untrusted user content as raw markup.
 - Check clipping, scrolling, sizing, and control bounds.
